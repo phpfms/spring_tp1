@@ -13,6 +13,7 @@ public class Article {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 	private String name;
+	private String description;
     private String brand;
     private double price;
     
@@ -22,10 +23,11 @@ public class Article {
 
     public Article() {}
 
-    public Article(String name, String brand, double price, Category category) {
+    public Article(String name, String brand, double price, String description, Category category) {
         this.name = name;
         this.brand = brand;
         this.price = price;
+        this.description = description;
         this.category = category;
     }
     
@@ -53,6 +55,14 @@ public class Article {
  	public void setBrand(String brand) {
  		this.brand = brand;
  	}
+ 	
+ 	public String getDescription() {
+ 		return description;
+ 	}
+ 	
+ 	public void setDescription(String description) {
+ 		this.description = description;
+ 	}
 
  	public double getPrice() {
  		return price;
@@ -62,11 +72,11 @@ public class Article {
  		this.price = price;
  	}
  	
-    @Override
-    public String toString() {
-        return " [article, marque et prix:  " + name + "; " + brand + price +"]";
-    }
-    
+ 	@Override
+ 	public String toString() {
+ 	    return "[ID " + id + " ; article: " + name + " ; " + brand + " ; " + price + " ; " + description + "]";
+ 	}
+ 	
     public Category getCategory() {
         return category;
     }

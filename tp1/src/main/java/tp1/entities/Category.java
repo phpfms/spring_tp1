@@ -16,6 +16,7 @@ public class Category {
     private long id;
 
     private String name;
+    private String description;
     
     @OneToMany(mappedBy = "category") 
     private List<Article> articles;
@@ -29,6 +30,14 @@ public class Category {
     public long getId() {
         return id;
     }
+    
+    public String getDescription() {
+ 		return description;
+ 	}
+ 	
+ 	public void setDescription(String description) {
+ 		this.description = description;
+ 	}
 
     public String getName() {
         return name;

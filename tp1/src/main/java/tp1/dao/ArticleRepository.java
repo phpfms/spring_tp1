@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import tp1.entities.Article;
+import tp1.entities.Category;
+
 
 //permet de recuper des methodes deja faites par spring comme find_by_id()
 
@@ -26,4 +28,9 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     List<Article> findArticlesByBrandNative(String brand);
 	
 	List<Article> findByCategory_Id(Long id);
+	
+	List<Article> findByDescriptionContainingAndBrand(String description, String brand);
+	
+	long countByBrand(String brand);
+	long countByCategory(Category category);
 }
