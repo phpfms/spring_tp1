@@ -30,6 +30,7 @@ public class ArticleMenu {
             System.out.println("3. Modifier un article");
             System.out.println("4. Supprimer un article");
             System.out.println("5. Voir un article par id");
+            System.out.println("6. Supprimer les doublons"); 
             System.out.println("0. Retour");
 
             int choix = ConsoleUtils.lireInt("\nVotre choix : ");
@@ -39,6 +40,7 @@ public class ArticleMenu {
                 case 3 -> modifier();
                 case 4 -> supprimer();
                 case 5 -> voirParId();
+                case 6 -> supprimerDoublons();
                 case 0 -> continuer = false;
                 default -> System.out.println(" Choix invalide.");
             }
@@ -158,6 +160,40 @@ public class ArticleMenu {
                 System.out::println,
                 () -> System.out.println(" Article introuvable.")
         );
+        ConsoleUtils.pause();
+    }
+    
+    private void supprimerDoublons() {
+        ConsoleUtils.titre("SUPPRIMER LES DOUBLONS D'ARTICLES");
+
+        List<Article> doublons = articleService.findDoublons();
+
+        if (doublons.isEmpty()) {
+            System.out.println("Aucun doublon détecté.");
+            ConsoleUtils.pause();
+            return;
+        }
+
+        System.out.println("Articles concernés par un doublon :");
+        doublons.forEach(a -> System.out.println("  [" + a.getId() + "] " + a));
+
+        System.out.println("\nPour chaque groupe, l'article gardé est celui");
+        System.out.println("avec le plus petit id. Les autres seront supprimés.");
+
+        String reponse = ConsoleUtils.lireString("\nConfirmer ? (o/n) : ");
+        if (!reponse.equalsIgnoreCase("o")) {
+            System.out.println("Annulé.");
+            ConsoleUtils.pause();
+            return;
+        }
+
+        int nb = articleService.supprimerDoublons();
+
+        if (nb == 0) {
+            System.out.println("Aucun article supprimé.");
+        } else {
+            System.out.println(nb + " article(s) supprimé(s).");
+        }
         ConsoleUtils.pause();
     }
 }

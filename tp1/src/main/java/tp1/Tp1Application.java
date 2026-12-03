@@ -35,7 +35,12 @@ public class Tp1Application implements CommandLineRunner {
     // ================================================================
     @Override
     public void run(String... args) {
-    	uploadCategoriesAndArticles();
+    	if (articleRepository.count() == 0) {
+    		uploadCategoriesAndArticles();
+            System.out.println("Données de test insérées.");
+        } else {
+            System.out.println("Base déjà remplie (" + articleRepository.count() + " articles), injection ignorée.");
+        }
         mainMenu.afficher();
     }
 

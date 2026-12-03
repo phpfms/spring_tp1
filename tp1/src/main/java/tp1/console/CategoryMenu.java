@@ -25,6 +25,7 @@ public class CategoryMenu {
             System.out.println("3. Modifier une catégorie");
             System.out.println("4. Supprimer une catégorie");
             System.out.println("5. Voir une catégorie par id");
+            System.out.println("6. Supprimer les doublons");
             System.out.println("0. Retour");
 
             int choix = ConsoleUtils.lireInt("\nVotre choix : ");
@@ -34,6 +35,7 @@ public class CategoryMenu {
                 case 3 -> modifier();
                 case 4 -> supprimer();
                 case 5 -> voirParId();
+                case 6 -> supprimerDoublons();
                 case 0 -> continuer = false;
                 default -> System.out.println(" Choix invalide.");
             }
@@ -100,6 +102,42 @@ public class CategoryMenu {
                 System.out::println,
                 () -> System.out.println(" Catégorie introuvable.")
         );
+        ConsoleUtils.pause();
+    }
+    
+    private void supprimerDoublons() {
+        ConsoleUtils.titre("SUPPRIMER LES DOUBLONS DE CATÉGORIES");
+
+        List<Category> doublons = categoryService.findDoublons();
+
+        if (doublons.isEmpty()) {
+            System.out.println("Aucun doublon détecté.");
+            ConsoleUtils.pause();
+            return;
+        }
+
+        System.out.println("Catégories impliquées dans un doublon :");
+        doublons.forEach(c ->
+                System.out.println("  [" + c.getId() + "] " + c.getName()));
+
+        System.out.println("\nLa catégorie gardée pour chaque nom est celle");
+        System.out.println("avec le plus petit id. Les articles des doublons");
+        System.out.println("seront réaffectés vers la catégorie gardée.");
+
+        String reponse = ConsoleUtils.lireString("\nConfirmer ? (o/n) : ");
+        if (!reponse.equalsIgnoreCase("o")) {
+            System.out.println("Annulé.");
+            ConsoleUtils.pause();
+            return;
+        }
+
+        int nb = categoryService.supprimerDoublons();
+
+        if (nb == 0) {
+            System.out.println("Aucune catégorie supprimée.");
+        } else {
+            System.out.println(nb + " catégorie(s) supprimée(s).");
+        }
         ConsoleUtils.pause();
     }
 }
