@@ -31,7 +31,7 @@ public class Tp1Application implements CommandLineRunner {
     }
 
     // ================================================================
-    // Démarrage : 1) seed des données de test  2) console d'admin
+    // Démarrage : 1) injection des données de test  2) console d'admin
     // ================================================================
     @Override
     public void run(String... args) {

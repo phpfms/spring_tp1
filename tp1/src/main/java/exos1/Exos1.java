@@ -13,7 +13,7 @@ import tp1.entities.Category;
 // Mémo des exercices 1.2 à 1.7 — CLASSE NON APPELÉE.
 // Sert de référence. Aucune annotation Spring, jamais exécutée.
 // Pour la lancer ponctuellement, appeler une méthode depuis
-// Tp1Application.run() (voir l'exemple en bas du fichier).
+// Tp1Application.run() 
 // ================================================================
 public class Exos1 {
 
