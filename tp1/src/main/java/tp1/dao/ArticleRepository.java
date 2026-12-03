@@ -7,6 +7,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 import tp1.entities.Article;
 import tp1.entities.Category;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 
 //permet de recuper des methodes deja faites par spring comme find_by_id()
@@ -33,4 +35,7 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 	
 	long countByBrand(String brand);
 	long countByCategory(Category category);
+	
+	//pagination
+	Page<Article> findByCategory(Category category, Pageable pageable);
 }
